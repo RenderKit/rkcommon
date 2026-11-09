@@ -7,6 +7,7 @@ add_executable(rkcommon_test_suite
   ${RKCOMMON_RESOURCE}
 
   catch_main.cpp
+  test_common.cpp
 
   array3D/test_Array3D.cpp
   array3D/test_for_each.cpp
@@ -73,6 +74,7 @@ add_test(NAME FlatMap               COMMAND rkcommon_test_suite "[FlatMap]")
 add_test(NAME TransactionalBuffer   COMMAND rkcommon_test_suite "[TransactionalBuffer]")
 add_test(NAME StringManip           COMMAND rkcommon_test_suite "[StringManip]")
 add_test(NAME random                COMMAND rkcommon_test_suite "[random]")
+add_test(NAME common                COMMAND rkcommon_test_suite "[common]")
 if(NOT WIN32) # Tests which are broken on Windows with unknown fixes (for now)
   add_test(NAME Any                 COMMAND rkcommon_test_suite "[Any]")
   add_test(NAME AlignedVector       COMMAND rkcommon_test_suite "[AlignedVector]")
