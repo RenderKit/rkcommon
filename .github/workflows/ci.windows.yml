@@ -20,6 +20,7 @@ jobs:
   build-windows-msvc16:
     uses: intel-innersource/libraries.devops.renderkit.workflows/.github/workflows/windows.yml@main
     with:
+      msvc-version: 2019
       cmd: |
         .github\scripts\build.ps1 "Visual Studio 16 2019"
       artifact-out: build-windows-msvc16
@@ -28,6 +29,7 @@ jobs:
   build-windows-msvc17:
     uses: intel-innersource/libraries.devops.renderkit.workflows/.github/workflows/windows.yml@main
     with:
+      msvc-version: 2022
       cmd: |
         .github\scripts\build.ps1 "Visual Studio 17 2022"
       artifact-out: build-windows-msvc17
@@ -39,6 +41,7 @@ jobs:
     needs: build-windows-msvc16
     uses: intel-innersource/libraries.devops.renderkit.workflows/.github/workflows/windows.yml@main
     with:
+      msvc-version: 2019
       cmd: |
         .github\scripts\run_tests.ps1
       artifact-in: build-windows-msvc16
@@ -47,6 +50,7 @@ jobs:
     needs: build-windows-msvc17
     uses: intel-innersource/libraries.devops.renderkit.workflows/.github/workflows/windows.yml@main
     with:
+      msvc-version: 2022
       cmd: |
         .github\scripts\run_tests.ps1
       artifact-in: build-windows-msvc17
