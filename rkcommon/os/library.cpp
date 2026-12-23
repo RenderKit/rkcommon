@@ -152,7 +152,10 @@ namespace rkcommon {
 
 #ifdef _WIN32
     std::string fullName = libLocation + file + ".dll";
-    lib                  = LoadLibrary(fullName.c_str());
+    // absolute path: resolve deps from the DLL's dir (flag undefined for relative paths
+    lib = LoadLibraryEx(fullName.c_str(),
+        nullptr,
+        libLocation.empty() ? 0 : LOAD_WITH_ALTERED_SEARCH_PATH);
     if (lib == nullptr) {
       DWORD err = GetLastError();
       LPTSTR lpMsgBuf;
